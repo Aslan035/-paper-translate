@@ -1,0 +1,4 @@
+*_translate/
+_work/
+*.pdf
+__pycache__/
