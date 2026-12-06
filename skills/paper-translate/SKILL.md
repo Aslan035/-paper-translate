@@ -5,8 +5,8 @@ description: Faithfully translate an English academic paper (PDF) into Tradition
 
 # paper-translate (fidelity first)
 
-Claude does the translation itself (no external API). `scripts/pt.py` extracts segments, runs checks and renders the outputs.
-Script: `scripts/pt.py` inside this skill folder (usually `~/.claude/skills/paper-translate/scripts/pt.py`; written `pt` below, run it as `python <full path>`).
+You (the agent) do the translation yourself (no external translation API). `scripts/pt.py` extracts segments, runs checks and renders the outputs.
+Script: `scripts/pt.py` inside this skill folder (its location depends on the agent; written `pt` below, run it as `python <full path>`).
 Talk to the user in the language they use.
 
 **Where files go**

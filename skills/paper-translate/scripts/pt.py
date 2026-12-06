@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Helper script for the paper-translate skill (the translation itself is done by Claude).
+"""Helper script for the paper-translate skill (the translation itself is done by the AI agent).
 
 Usage:
   python pt.py extract  <paper.pdf>          extract segments -> <work>/segments.json

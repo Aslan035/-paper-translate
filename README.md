@@ -1,9 +1,11 @@
-# paper-translate: a faithful paper translator (Claude Code skill)
+# paper-translate: a faithful paper translator (agent skill)
 
 Translates English academic papers (PDF) into **Traditional Chinese** and produces:
 
 - **A side-by-side PDF**: the original on the left, Chinese on the right, keeping the original layout as far as possible.
 - **An HTML review page**: each English paragraph next to its Chinese translation, with questionable segments highlighted, translator's notes and the glossary.
+
+It is an [Agent Skill](https://agentskills.io), so it works with coding agents that support the shared skill format, such as Claude Code, Codex and Gemini CLI.
 
 The focus is **fidelity**: the translation should say what the authors meant, with nothing added, nothing dropped and the same strength of claims.
 
@@ -17,7 +19,9 @@ The focus is **fidelity**: the translation should say what the authors meant, wi
 
 ## Requirements
 
-- [Claude Code](https://docs.claude.com/en/docs/claude-code) (Claude does the translating; no separate API key needed)
+- A coding agent that supports Agent Skills and can read/write files and run Python, e.g. Claude Code, Codex or Gemini CLI.
+  The agent's own model does the translating; no separate translation API is needed.
+  Chat-only web apps (ChatGPT or Gemini in the browser) cannot run the script and are not supported.
 - Python 3.9+ and PyMuPDF: `pip install pymupdf`
 - A CJK font: Microsoft JhengHei (Windows), PingFang (macOS) or Noto Sans CJK (Linux) is found automatically
 
@@ -26,14 +30,22 @@ The focus is **fidelity**: the translation should say what the authors meant, wi
 With the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
+# Claude Code
 npx skills add Aslan035/-paper-translate --skill paper-translate -g -a claude-code
+# Codex
+npx skills add Aslan035/-paper-translate --skill paper-translate -g -a codex
+# Gemini CLI
+npx skills add Aslan035/-paper-translate --skill paper-translate -g -a gemini-cli
 ```
 
-Or manually: copy the `skills/paper-translate` folder into `~/.claude/skills/`.
+Run `npx skills add Aslan035/-paper-translate` without `-a` to pick from the agents installed on your machine.
+
+Or manually: copy the `skills/paper-translate` folder into your agent's skills folder,
+e.g. `~/.claude/skills/` (Claude Code), `~/.agents/skills/` (Codex) or `~/.gemini/skills/` (Gemini CLI).
 
 ## Usage
 
-In Claude Code:
+In your agent:
 
 ```
 Translate /path/to/paper.pdf with paper-translate
@@ -45,7 +57,7 @@ By default the outputs are written next to the PDF:
 - `<name>_side_by_side.html`
 - `<name>_translate/`: work files (glossary, translations, check report, back-translation)
 
-To change a translation, edit `fixes.json` in the work folder and ask Claude to render again.
+To change a translation, edit `fixes.json` in the work folder and ask the agent to render again.
 
 ### Optional settings (environment variables)
 
@@ -64,6 +76,8 @@ You can also run the script directly: `python pt.py --out <paper folder> render 
 - With complex layouts some segments are shrunk in the PDF; the HTML page always has the full text.
 - Rendering takes about 0.5 s per segment, 2–3 minutes for an 11-page paper.
 - Machine translation can still be wrong: check the original for anything important.
+- Translation quality depends on the model behind your agent.
+- So far tested only with Claude Code; reports from other agents are welcome.
 
 ## License
 
